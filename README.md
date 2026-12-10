@@ -1,5 +1,11 @@
 # FastVC inference and evaluation
 
+## Demo
+
+https://github.com/user-attachments/assets/02c55ec2-4bd5-4c82-9211-1e670b772631
+
+[Download the full demo (MP4, 115 MB)](https://github.com/young0118/FastVC/releases/download/demo-video/Appendix-new.mp4)
+
 ## Installation
 
 Run these commands from this directory in a Python 3.8–3.12 environment.
