@@ -67,20 +67,17 @@ def main():
     project_root = Path(__file__).resolve().parent
     parser.add_argument("--test_path", type=Path, default=project_root / "data",
                         help="Video frame dataset (default: data from this script)")
-    default_model = project_root / "model" / "epoch090_model.pth"
+    default_model = project_root / "model" / "model.pth"
     parser.add_argument("--model_path", type=Path, default=default_model,
-                        help="FastVC checkpoint (default: model/epoch090_model.pth from this script)")
+                        help="FastVC checkpoint (default: model/model.pth from this script)")
     parser.add_argument("--pred_folder", default="fastvc")
     parser.add_argument("--gpu", type=int, default=0, help="CUDA device index, or -1 for CPU")
-    parser.add_argument("--nta_depth", type=int, default=1, help="Number of NTA layers in the checkpoint")
     args = parser.parse_args()
 
     if not args.test_path.is_dir():
         parser.error(f"Test directory does not exist: {args.test_path}")
     if not args.model_path.is_file():
         parser.error(f"Checkpoint does not exist: {args.model_path}")
-    if args.nta_depth < 1:
-        parser.error("--nta_depth must be at least 1")
     if (Path(args.pred_folder).name != args.pred_folder
             or args.pred_folder.lower() in {"", ".", "..", "input", "gt"}):
         parser.error("--pred_folder must be a directory name distinct from input and gt")
@@ -88,7 +85,7 @@ def main():
     use_cuda = args.gpu >= 0 and torch.cuda.is_available()
     device = torch.device(f"cuda:{args.gpu}" if use_cuda else "cpu")
     checkpoint = torch.load(args.model_path, map_location="cpu", weights_only=True)
-    model = CoupledTPS_PortraitNet(control_point_device=device, nta_depth=args.nta_depth)
+    model = CoupledTPS_PortraitNet(control_point_device=device)
     model.load_state_dict(checkpoint.get("model", checkpoint))
     model.to(device).eval()
     processed = run_inference(model, args.test_path, args.pred_folder, device)

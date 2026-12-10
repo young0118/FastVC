@@ -6,15 +6,13 @@ import torch.nn.functional as F
 
 
 class NST(nn.Module):
-    def __init__(
-        self, d_model=112, spatial_heads=8, spatial_depth=2, patch_size=4, num_frames=3, *, nta_depth=1
-    ):
+    def __init__(self, d_model=112, spatial_heads=8, spatial_depth=2, patch_size=4, num_frames=3):
         super().__init__()
         self.patch_size = patch_size
         self.unpatch = HighPrecisionUpsample(d_model, d_model, scale_factor=4)
         self.patch_embed = PatchEmbed(patch_size, in_chans=d_model, embed_dim=d_model)
         self.nat_transformer = NSA(d_model, spatial_depth, spatial_heads)
-        self.nta = NTA(d_model, num_frames=num_frames, depth=nta_depth)
+        self.nta = NTA(d_model, num_frames=num_frames)
         self.apply(self._init_weights)
 
     @staticmethod
@@ -37,13 +35,12 @@ class NST(nn.Module):
             if key.startswith(retired):
                 del state_dict[key]
 
-        # Upgrade checkpoints saved before the temporal layers were grouped into blocks.
-        aliases = {"fuse.": "nta.layers.0.attn.", "norm.": "nta.layers.0.norm."}
-        for index in range(len(self.nta.layers) - 1):
-            old = f"extra_nta_layers.{index}."
-            new = f"nta.layers.{index + 1}."
-            aliases[old + "attention."] = new + "attn."
-            aliases[old + "norm."] = new + "norm."
+        # Map previous single-layer checkpoint layouts to the temporal block.
+        aliases = {
+            "fuse.": "nta.block.attn.",
+            "norm.": "nta.block.norm.",
+            "nta.layers.0.": "nta.block.",
+        }
 
         for old, new in aliases.items():
             old_prefix = prefix + old
@@ -190,24 +187,14 @@ class GatedProjection(nn.Module):
 
 
 class NTA(nn.Module):
-    """Stack temporal attention blocks that update the last frame."""
+    """Update the last frame with one temporal attention block."""
 
-    def __init__(self, dim, num_heads=4, num_frames=3, *, depth=1):
+    def __init__(self, dim, num_heads=4, num_frames=3):
         super().__init__()
-        if depth < 1:
-            raise ValueError("NTA depth must be at least 1")
-        self.layers = nn.ModuleList(
-            NTABlock(dim, num_heads, num_frames) for _ in range(depth)
-        )
+        self.block = NTABlock(dim, num_heads, num_frames)
 
     def forward(self, tokens, h, w):
-        context = tokens[:, :, :-1, :]
-        target = tokens[:, :, -1, :]
-        for index, layer in enumerate(self.layers):
-            if index:
-                tokens = torch.cat((context, target.unsqueeze(2)), dim=2)
-            target = layer(tokens, h, w)
-        return target
+        return self.block(tokens, h, w)
 
 
 class NTABlock(nn.Module):

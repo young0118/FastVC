@@ -30,8 +30,8 @@ python -m pip install -r requirements.txt
 
 ## Inference
 
-The FastVC checkpoint is distributed separately. Place `epoch090_model.pth`
-at `model/epoch090_model.pth`. It is for the three-frame PixelShuffle network
+The FastVC checkpoint is distributed separately. Place `model.pth`
+at `model/model.pth`. It is for the three-frame PixelShuffle network
 with 172 TPS control points. Pass `--model_path` to use a different location.
 
 Organize the data as `data/<sequence>/input/<frame>`. Pass `--test_path`
@@ -47,9 +47,7 @@ The script keeps that frame's original filename in `data/<sequence>/fastvc/`
 and writes a 30 fps preview to `data/<sequence>/fastvc.mp4`.
 Pass `--gpu -1` to use the CPU explicitly.
 
-NST uses two NSA layers and one NTA layer by default. To run a checkpoint
-trained with stacked NTA layers, pass the matching depth, for example
-`--nta_depth 2`. Use the default depth for the original FastVC checkpoint.
+NST uses two NSA layers and one NTA layer.
 
 ## Evaluation
 

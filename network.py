@@ -20,7 +20,7 @@ def get_norm_mesh(mesh, height, width):
 
 class CoupledTPS_PortraitNet(nn.Module):
 
-    def __init__(self, control_point_device=None, *, nta_depth=1):
+    def __init__(self, control_point_device=None):
         super(CoupledTPS_PortraitNet, self).__init__()
 
 
@@ -72,7 +72,7 @@ class CoupledTPS_PortraitNet(nn.Module):
                 m.bias.data.zero_()
 
         self.feature_extractor = models.efficientnet_b0(weights=None).features[:6]
-        self.vivit = NST(nta_depth=nta_depth)
+        self.vivit = NST()
         self.register_buffer(
             "_rigid_mesh_base",
             generate_nonuniform_control_points(batch_size=1, device=control_point_device),
