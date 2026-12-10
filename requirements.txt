@@ -1,0 +1,13 @@
+# Python 3.8–3.12. Select the CPU or CUDA PyTorch wheel index in README.md.
+torch==2.4.1
+torchvision==0.19.1
+
+# Frame preprocessing, correction, and video output.
+numpy==1.24.1; python_version == "3.8"
+numpy==1.26.4; python_version >= "3.9"
+opencv-python==4.11.0.86
+
+# Body and face aspect-ratio evaluation.
+scipy==1.10.1; python_version == "3.8"
+scipy==1.13.1; python_version >= "3.9"
+ultralytics==8.3.236
