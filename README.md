@@ -30,9 +30,10 @@ python -m pip install -r requirements.txt
 
 ## Inference
 
-The FastVC checkpoint is distributed separately. Place `model.pth`
-at `model/model.pth`. It is for the three-frame PixelShuffle network
-with 172 TPS control points. Pass `--model_path` to use a different location.
+Place the downloaded checkpoint at `model/model.pth`. Pass `--model_path`
+to use a different location. [Download model.pth from ModelScope](https://modelscope.cn/models/youngsome/FastVC/resolve/49e7e78c/model.pth).
+
+The checkpoint is available under the [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Organize the data as `data/<sequence>/input/<frame>`. Pass `--test_path`
 to use a different data directory. For spatial evaluation, place reference
@@ -42,12 +43,9 @@ frames with matching names under `data/<sequence>/gt/`.
 python test.py
 ```
 
-FastVC runs one forward pass per three-frame sliding window to correct its last frame.
-The script keeps that frame's original filename in `data/<sequence>/fastvc/`
-and writes a 30 fps preview to `data/<sequence>/fastvc.mp4`.
+The script saves corrected frames with their original filenames in
+`data/<sequence>/fastvc/` and writes a preview to `data/<sequence>/fastvc.mp4`.
 Pass `--gpu -1` to use the CPU explicitly.
-
-NST uses two NSA layers and one NTA layer.
 
 ## Evaluation
 
