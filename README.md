@@ -2,9 +2,9 @@
 
 ## Demo
 
-https://github.com/user-attachments/assets/02c55ec2-4bd5-4c82-9211-1e670b772631
+https://github.com/user-attachments/assets/c9a7d42e-ea8d-4db1-b522-e85c9aab14c5
 
-[Download the full demo (MP4, 115 MB)](https://github.com/young0118/FastVC/releases/download/demo-video/Appendix-new.mp4)
+[Download the original demo (MP4, 115 MB)](https://github.com/young0118/FastVC/releases/download/demo-video/Appendix-new.mp4)
 
 ## Installation
 
