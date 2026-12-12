@@ -54,7 +54,7 @@ python Metric_Stability.py --data_root data --out_root results/stability
 
 ## Citation
 
-If you find our work helpful, please consider citing our paper.
+If you find our work helpful, you can cite it using the BibTeX below.
 
 ```bibtex
 @article{nie2026fastvc,
