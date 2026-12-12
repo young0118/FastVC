@@ -54,6 +54,8 @@ python Metric_Stability.py --data_root data --out_root results/stability
 
 ## Citation
 
+If you find our work helpful, please consider citing our paper.
+
 ```bibtex
 @article{nie2026fastvc,
   title   = {Distortion-Aware Spatiotemporal Learning for Real-Time Wide-Angle Video Rectification},
