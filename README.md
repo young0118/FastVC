@@ -27,6 +27,8 @@ FastVC/
 
 ## Inference
 
+- **Tested environment** · Python 3.8.20 · PyTorch 2.4.1 · Torchvision 0.19.1
+
 Run from the repository root.
 
 ```sh
@@ -48,4 +50,16 @@ python metric_AR.py --data_root data --body_model_path model/yolo11m-seg.pt --fa
 
 ```sh
 python Metric_Stability.py --data_root data --out_root results/stability
+```
+
+## Citation
+
+```bibtex
+@article{nie2026fastvc,
+  title   = {Distortion-Aware Spatiotemporal Learning for Real-Time Wide-Angle Video Rectification},
+  author  = {Nie, Lang and Yang, Yihan and Nie, Wenbo and Zhu, Hongguang and Wei, Yang and Lin, Chunyu and Xiao, Bin},
+  journal = {arXiv preprint arXiv:2610.32500},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.32500}
+}
 ```
